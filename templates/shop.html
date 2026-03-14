@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop - FurniCraft{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h3 class="mb-4">Our Products</h3>
+
+    <div class="row">
+        {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card p-3 shadow-sm">
+                    <h5>{{ product.name }}</h5>
+                    <p>₹{{ product.price }}</p>
+                    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-dark">
+                        Add to Cart
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

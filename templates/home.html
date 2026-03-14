@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FurniCraft{% endblock %}
+
+{% block extra_head %}
+<style>
+body{
+    font-family: Arial;
+}
+
+/* HERO */
+.hero{
+    background:url("{% static 'images/hero.jpg' %}") no-repeat center center/cover;
+    height:90vh;
+    position:relative;
+    color:white;
+}
+
+.hero-overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    padding-top:150px;
+}
+
+/* CATEGORY */
+.category-img{
+    transition:0.3s;
+}
+
+.category-img:hover{
+    transform:scale(1.1);
+}
+
+/* PRODUCT CARD */
+.card:hover{
+    transform:translateY(-5px);
+    transition:0.3s;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero">
+<div class="hero-overlay"></div>
+<div class="container hero-content">
+<h1 class="display-4 fw-bold">
+Elevate Your Home Decor with Our Premium Furniture Collection
+</h1>
+<a href="{% url 'contact' %}" class="btn btn-light mt-4 px-4 py-2">
+Contact Us
+</a>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="py-5">
+<div class="container text-center">
+<h2 class="fw-bold mb-5">Our Categories</h2>
+<div class="row justify-content-center">
+<!-- Chair -->
+<div class="col-md-2 col-6 mb-4">
+<a href="?category=Chair" style="text-decoration:none;color:black">
+<img src="{% static 'images/chair.jpg' %}"
+class="img-fluid rounded-circle mb-3 category-img"
+style="height:120px;width:120px;object-fit:cover;">
+<h6>Chair</h6>
+</a>
+</div>
+
+<!-- Sofa -->
+<div class="col-md-2 col-6 mb-4">
+<a href="?category=Sofa" style="text-decoration:none;color:black">
+<img src="{% static 'images/sofa.jpg' %}"
+class="img-fluid rounded-circle mb-3 category-img"
+style="height:120px;width:120px;object-fit:cover;">
+<h6>Sofa</h6>
+</a>
+</div>
+
+<!-- Table -->
+<div class="col-md-2 col-6 mb-4">
+<a href="?category=Table" style="text-decoration:none;color:black">
+<img src="{% static 'images/table.jpg' %}"
+class="img-fluid rounded-circle mb-3 category-img"
+style="height:120px;width:120px;object-fit:cover;">
+<h6>Table</h6>
+</a>
+</div>
+
+<!-- Bed -->
+<div class="col-md-2 col-6 mb-4">
+<a href="?category=Bed" style="text-decoration:none;color:black">
+<img src="{% static 'images/bed.jpg' %}"
+class="img-fluid rounded-circle mb-3 category-img"
+style="height:120px;width:120px;object-fit:cover;">
+<h6>Bed</h6>
+</a>
+</div>
+
+<!-- Lamp -->
+<div class="col-md-2 col-6 mb-4">
+<a href="?category=Lamp" style="text-decoration:none;color:black">
+<img src="{% static 'images/lamp.jpg' %}"
+class="img-fluid rounded-circle mb-3 category-img"
+style="height:120px;width:120px;object-fit:cover;">
+<h6>Lamp</h6>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="py-5 bg-light">
+<div class="container">
+<h2 class="fw-bold text-center mb-5">Popular Products</h2>
+<div class="row">
+{% for product in products %}
+<div class="col-md-3 mb-4">
+<div class="card shadow-sm">
+<img src="{{ product.image.url }}"
+class="card-img-top"
+style="height:220px;object-fit:cover">
+<div class="card-body text-center">
+<h6>{{ product.name }}</h6>
+<p class="fw-bold text-success">
+₹{{ product.price }}
+</p>
+<a href="{% url 'add_to_cart' product.id %}"
+class="btn btn-dark btn-sm">
+Add to Cart
+</a>
+</div>
+</div>
+</div>
+{% empty %}
+<p class="text-center">No products found.</p>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endblock %}

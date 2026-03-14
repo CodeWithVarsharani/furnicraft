@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout - FurniCraft{% endblock %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+background:#f5f1eb;
+font-family:'Poppins',sans-serif;
+}
+
+/* Section Titles */
+.section-title{
+color:#6b4f4f;
+font-weight:700;
+}
+
+/* Card Styling */
+.checkout-card{
+background:white;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+padding:25px;
+}
+
+/* Order Items */
+.order-item{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+
+/* Total Price */
+.total-price{
+font-size:22px;
+font-weight:700;
+color:#6b4f4f;
+}
+
+/* Inputs */
+.form-control, .form-select{
+border-radius:8px;
+padding:10px;
+}
+
+.form-control:focus,
+.form-select:focus{
+border-color:#c8a97e;
+box-shadow:0 0 5px rgba(200,169,126,0.4);
+}
+
+/* Place Order Button */
+.place-order-btn{
+background:#c8a97e;
+border:none;
+font-weight:600;
+padding:12px;
+border-radius:30px;
+font-size:17px;
+transition:0.3s;
+}
+
+.place-order-btn:hover{
+background:#b28c5c;
+transform:translateY(-2px);
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+<div class="row g-4">
+<!-- ORDER SUMMARY -->
+<div class="col-md-6">
+<h3 class="section-title mb-4">🧾 Order Summary</h3>
+<div class="checkout-card">
+{% if cart_items %}
+{% for item in cart_items %}
+<div class="order-item">
+<span>
+{{ item.product.name }} (x{{ item.quantity }})
+</span>
+<span>
+₹{{ item.total_price }}
+</span>
+</div>
+{% endfor %}
+<div class="mt-4 d-flex justify-content-between">
+<span class="fw-bold">Grand Total</span>
+<span class="total-price">₹{{ total }}</span>
+</div>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+</div>
+</div>
+
+<!-- SHIPPING DETAILS -->
+<div class="col-md-6">
+<h3 class="section-title mb-4">🚚 Shipping Details</h3>
+<form method="POST" class="checkout-card">
+{% csrf_token %}
+{% if error %}
+<div class="alert alert-danger">
+{{ error }}
+</div>
+{% endif %}
+<div class="mb-3">
+<label class="form-label">Full Name</label>
+<input type="text" name="full_name" class="form-control"
+placeholder="Enter your full name" required>
+</div>
+<div class="mb-3">
+<label class="form-label">Address</label>
+<textarea name="address" class="form-control" rows="3"
+placeholder="Enter your address" required></textarea>
+</div>
+<div class="mb-3">
+<label class="form-label">City</label>
+<input type="text" name="city" class="form-control"
+placeholder="Enter your city" required>
+</div>
+<div class="mb-3">
+<label class="form-label">Phone Number</label>
+<input type="text" name="phone" class="form-control"
+placeholder="Enter your phone number" required>
+</div>
+<div class="mb-4">
+<label class="form-label">Payment Method</label>
+<select name="payment_method" class="form-select" required>
+<option value="">Select Payment Method</option>
+<option value="COD">Cash on Delivery</option>
+<option value="UPI">UPI Payment</option>
+</select>
+</div>
+<button type="submit" class="btn place-order-btn w-100">
+Place Order
+</button>
+</form>
+</div>
+</div>
+</div>
+{% endblock %}

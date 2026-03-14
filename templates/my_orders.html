@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders - FurniCraft{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h3 class="mb-4">My Orders</h3>
+
+    {% for order in orders %}
+        <div class="card p-3 mb-3 shadow-sm">
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+            <p><strong>Name:</strong> {{ order.full_name }}</p>
+            <p><strong>City:</strong> {{ order.city }}</p>
+            <p><strong>Payment:</strong> {{ order.payment_method }}</p>
+        </div>
+    {% empty %}
+        <p>No orders found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

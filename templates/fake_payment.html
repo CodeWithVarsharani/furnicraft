@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}UPI Payment - FurniCraft{% endblock %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+background:#f5f1eb;
+font-family:'Poppins',sans-serif;
+}
+
+/* Payment Card */
+.payment-card{
+background:white;
+border-radius:15px;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+padding:40px;
+text-align:center;
+max-width:420px;
+margin:auto;
+}
+
+/* Title */
+.payment-title{
+color:#6b4f4f;
+font-weight:700;
+}
+
+/* QR Code */
+.qr{
+width:180px;
+margin:20px auto;
+display:block;
+}
+
+/* Pay Button */
+.pay-btn{
+background:#c8a97e;
+border:none;
+padding:12px 25px;
+font-size:17px;
+font-weight:600;
+border-radius:30px;
+color:white;
+transition:0.3s;
+}
+
+.pay-btn:hover{
+background:#b28c5c;
+transform:translateY(-2px);
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+.order-id{
+font-weight:600;
+color:#6b4f4f;
+}
+
+.note{
+font-size:14px;
+color:#777;
+margin-top:15px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 d-flex align-items-center justify-content-center" style="min-height:90vh;">
+<div class="payment-card">
+<h2 class="payment-title mb-3">UPI Payment</h2>
+
+{% if order %}
+<p class="order-id">
+Order ID: <span style="color:#c8a97e;">{{ order.id }}</span>
+</p>
+{% else %}
+<p class="text-danger">No order found!</p>
+{% endif %}
+
+<p class="mb-3">
+Scan QR or confirm payment to complete your order.
+</p>
+
+<!-- Fake QR Code -->
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=UPIPayment"
+class="qr">
+
+<form method="POST">
+{% csrf_token %}
+<button type="submit" class="btn pay-btn mt-3">
+Confirm Payment
+</button>
+</form>
+</div>
+</div>
+{% endblock %}

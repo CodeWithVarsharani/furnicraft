@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - FurniCraft{% endblock %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f5f1eb;
+margin:0;
+}
+
+/* HERO SECTION */
+
+.hero{
+position:relative;
+background-image:url("{% static 'images/about.jpg' %}");
+background-size:cover;
+background-position:center;
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+}
+
+.hero-overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.55);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:750px;
+}
+
+.hero-content h1{
+font-size:3rem;
+font-weight:700;
+line-height:1.3;
+}
+
+.hero-content p{
+font-size:1.1rem;
+opacity:0.9;
+}
+
+.hero-btn{
+margin-top:25px;
+background:#c8a97e;
+border:none;
+padding:12px 30px;
+font-size:17px;
+border-radius:30px;
+color:white;
+transition:0.3s;
+}
+
+.hero-btn:hover{
+background:#b28c5c;
+transform:translateY(-3px);
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* SECTION STYLING */
+
+.section{
+padding:80px 0;
+}
+
+.section-title{
+font-weight:700;
+text-align:center;
+margin-bottom:40px;
+color:#6b4f4f;
+}
+
+/* FEATURE CARDS */
+
+.feature-card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+text-align:center;
+transition:0.3s;
+height:100%;
+}
+
+.feature-card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.feature-icon{
+font-size:40px;
+margin-bottom:15px;
+color:#c8a97e;
+}
+
+/* MISSION SECTION */
+
+.mission{
+background:white;
+padding:60px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.mission p{
+font-size:1.1rem;
+line-height:1.8;
+color:#555;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+<div class="hero-overlay"></div>
+<div class="container hero-content">
+<h1>Crafting Comfort & Style for Modern Homes</h1>
+<p>Discover furniture designed to elevate your living space with elegance, quality, and comfort.</p>
+<a href="{% url 'contact' %}" class="btn hero-btn">
+Contact Us
+</a>
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section">
+<div class="container">
+<h2 class="section-title">About FurniCraft</h2>
+<p class="text-center mb-5">
+FurniCraft is dedicated to bringing beautifully crafted furniture into every home.
+We combine **modern design, durability, and comfort** to create pieces that transform
+your living spaces into warm and welcoming environments.
+</p>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="feature-card">
+<div class="feature-icon">🪑</div>
+<h5>Premium Quality</h5>
+<p>Our furniture is built using high-quality materials to ensure long-lasting durability and comfort.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="feature-card">
+<div class="feature-icon">🎨</div>
+<h5>Elegant Designs</h5>
+<p>Each piece is designed to match modern home aesthetics while maintaining timeless style.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="feature-card">
+<div class="feature-icon">🚚</div>
+<h5>Fast Delivery</h5>
+<p>We ensure quick and reliable delivery so your dream furniture reaches your home safely.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MISSION SECTION -->
+<section class="section">
+<div class="container">
+<h2 class="section-title">Our Mission</h2>
+<div class="mission">
+<p>
+Our mission is to make **premium furniture accessible and affordable** while maintaining
+exceptional design and craftsmanship. We aim to transform ordinary homes into beautiful,
+comfortable spaces that reflect your personality and lifestyle.
+</p>
+</div>
+</div>
+</section>
+{% endblock %}
